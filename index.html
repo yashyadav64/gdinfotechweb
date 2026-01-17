@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godawari Web Technologies | Next-Gen Tech</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Reset & Base Styles */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+html{ scroll-behavior: smooth; }
+body{
+  background: #f0f4f8;
+  padding-top: 80px;
+}
+
+/* ================= PREMIER NAVBAR ================= */
+nav{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  z-index: 1000;
+  transition: 0.4s;
+}
+
+.logo-area{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.logo-area img{
+  height: 45px;
+  width: 45px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(123, 92, 255, 0.3);
+}
+.logo-area h1{
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+/* Desktop Menu */
+nav ul{
+  display: flex;
+  list-style: none;
+  gap: 10px;
+}
+nav ul li a{
+  text-decoration: none;
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 50px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+nav ul li a i{ font-size: 14px; color: #7b5cff; }
+
+nav ul li a:hover, nav ul li a.active{
+  color: #7b5cff;
+  background: rgba(123, 92, 255, 0.08);
+}
+
+/* Premium Login Button */
+.vip-login{
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #7b5cff, #2bb0a6);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(123, 92, 255, 0.2);
+  transition: 0.3s;
+}
+.vip-login:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(123, 92, 255, 0.3);
+}
+
+.menu-icon{
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+/* ================= MODERN SIDEBAR ================= */
+.sidebar{
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 320px;
+  height: 100%;
+  /* NEW BACKGROUND STYLE */
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+  padding: 100px 25px;
+  transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2000;
+  box-shadow: -15px 0 40px rgba(0,0,0,0.3);
+}
+.sidebar.active{ right: 0; }
+
+/* Close Button Styling */
+.close-btn{
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover{
+  background: #f43f5e;
+  transform: rotate(90deg);
+}
+
+.sidebar ul{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar ul li a{
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.3s;
+}
+
+.sidebar ul li a i{
+  width: 25px;
+  color: #9fe0da;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover{
+  background: rgba(123, 92, 255, 0.15);
+  color: #fff;
+  border-color: rgba(123, 92, 255, 0.3);
+  transform: translateX(10px);
+}
+.sidebar ul li a:hover i{
+  color: #7b5cff;
+}
+
+/* Sidebar Special Login Button */
+.sidebar .side-login{
+  margin-top: 20px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  justify-content: center;
+  border: none;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px){
+  nav ul, .vip-login-btn { display: none; }
+  .menu-icon { display: block; }
+}
+
+    /* ================= HERO SECTION CSS ================= */
+    .hero {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        padding: 0 8%;
+        background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.05) 0%, transparent 50%);
+        overflow: hidden;
+    }
+
+    .hero-container {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 50px;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Left Side: Text Content */
+    .hero-content {
+        animation: fadeInLeft 1s ease-out;
+    }
+
+    .hero-content span {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 3.8rem;
+        line-height: 1.1;
+        color: var(--dark);
+        margin-bottom: 25px;
+    }
+
+    .hero-content h1 b {
+        color: var(--primary);
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        max-width: 550px;
+    }
+
+    /* Hero Buttons */
+    .hero-btns {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .btn-main {
+        background: var(--dark);
+        color: white;
+        padding: 18px 35px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+        transition: 0.3s;
+    }
+
+    .btn-main:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3);
+    }
+
+    .btn-outline {
+        border: 2px solid #e2e8f0;
+        padding: 16px 35px;
+        border-radius: 15px;
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 700;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-outline:hover {
+        background: #f1f5f9;
+        border-color: var(--dark);
+    }
+
+    /* Right Side: Image/Animation */
+    .hero-visual {
+        position: relative;
+        animation: fadeInRight 1s ease-out;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        filter: drop-shadow(0 20px 50px rgba(0,0,0,0.1));
+        animation: float 6s ease-in-out infinite;
+    }
+
+    /* Floating Badge Card */
+    .floating-card {
+        position: absolute;
+        bottom: 20%;
+        left: -10%;
+        background: white;
+        padding: 15px 25px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        animation: floatReverse 5s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    @keyframes floatReverse {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(15px); }
+    }
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive */
+    @media(max-width: 1100px) {
+        .hero-container { grid-template-columns: 1fr; text-align: center; }
+        .hero-content h1 { font-size: 2.8rem; }
+        .hero-content p { margin: 0 auto 40px; }
+        .hero-btns { justify-content: center; flex-wrap: wrap; }
+        .hero-visual { order: -1; max-width: 500px; margin: 0 auto; }
+        .floating-card { display: none; }
+    }
+</style>
+</head>
+
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="logo-area">
+    <img src="logo.png" alt="Logo">
+    <h1>GdInfotech Web</h1>
+  </a>
+
+  <ul>
+    <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="services.html"><i class="fa-solid fa-cubes"></i> Services</a></li>
+    <li><a href="projects"><i class="fa-solid fa-briefcase"></i> Projects</a></li>
+    <li><a href="#team"><i class="fa-solid fa-users"></i> Our Team</a></li>
+    <li><a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a></li>
+  </ul>
+
+  <a href="login .html" class="vip-login vip-login-btn"><i class="fa-solid fa-user-shield"></i> Login</a>
+
+  <div class="menu-icon" id="menuBtn">
+    <i class="fa-solid fa-bars-staggered"></i>
+  </div>
+</nav>
+
+<div class="sidebar" id="sidebar">
+  <div class="close-btn" id="closeBtn">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+  
+  <ul>
+    <li><a href="#home"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="#services"><i class="fa-solid fa-cubes"></i> Services</a></li>
+    <li><a href="#projects"><i class="fa-solid fa-briefcase"></i> Projects</a></li>
+    <li><a href="#team"><i class="fa-solid fa-users"></i> Team</a></li>
+    <li><a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a></li>
+    <li><a href="login .html" class="vip-login side-login"><i class="fa-solid fa-right-to-bracket"></i> Client Login</a></li>
+  </ul>
+</div>
+
+
+
+
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span>🚀 Future-Ready Digital Solutions</span>
+            <h1>We Build <b>Websites</b> That Grow Your Business</h1>
+            <p>At Godawari Tech, we blend creativity with code to deliver premium Web Development, UI/UX Design, and E-commerce solutions tailored for your success.</p>
+            
+            <div class="hero-btns">
+                <a href="#" class="btn-main">Get Free Consultation</a>
+                <a href="#" class="btn-outline">
+                    <i class="fa-solid fa-play"></i> View Portfolio
+                </a>
+            </div>
+            
+            <div style="margin-top: 40px; display: flex; align-items: center; gap: 15px;">
+                <div style="display: flex; margin-right: 5px;">
+                    <div style="width:35px; height:35px; border-radius:50%; background:#ddd; border:3px solid white;"></div>
+                    <div style="width:35px; height:35px; border-radius:50%; background:#ccc; border:3px solid white; margin-left:-15px;"></div>
+                    <div style="width:35px; height:35px; border-radius:50%; background:#bbb; border:3px solid white; margin-left:-15px;"></div>
+                </div>
+                <p style="margin:0; font-size:0.85rem; font-weight:700; color:var(--dark);">Trusted by 200+ Global Clients</p>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="https://images.businessnewsdaily.com/app/uploads/2022/04/04081908/small-business-website.png" alt="Tech Animation">
+            
+            <div class="floating-card">
+                <div style="width:45px; height:45px; background:var(--success); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white;">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div>
+                    <h4 style="margin:0; color:var(--dark); font-size:1rem;">100% Success</h4>
+                    <p style="margin:0; font-size:0.75rem; color:#64748b;">Project Delivery Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godawari Tech | VIP About</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --dark: #0f172a;
+        }
+
+        body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; overflow-x: hidden; }
+
+        /* --- Kaam ka About Section --- */
+        .about-section {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* VIP Images Layout */
+        .about-images {
+            flex: 1;
+            min-width: 350px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .about-images img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: 0.4s;
+        }
+
+        .about-images img:hover { transform: translateY(-10px); }
+
+        .img-large { grid-row: span 2; height: 400px; object-fit: cover; }
+        .img-small { height: 190px; object-fit: cover; }
+
+        /* VIP Text Content */
+        .about-text { flex: 1; min-width: 350px; }
+
+        .about-text span {
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .points { list-style: none; padding: 0; }
+        .points li {
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .points li i { color: var(--primary); font-size: 1.2rem; }
+
+        @media (max-width: 768px) {
+            .about-section { flex-direction: column; text-align: center; }
+            .points li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="about-section">
+        
+        <div class="about-images" data-aos="fade-up" data-aos-duration="1000">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800" class="img-large" alt="Company Vision">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800" class="img-small" alt="Our Work">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800" class="img-small" alt="Tech Solutions">
+        </div>
+
+        <div class="about-text" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+            <span>Our Professional Vision</span>
+            <h2>Godawari Web Technologies: Innovating Your Digital Future</h2>
+            
+            <p>
+                <strong>Godawari Web Technologies (GD)</strong> is a creative IT company providing modern web solutions for startups and businesses. 
+                We specialize in high-end development, ensuring your brand stands out with scalable technology and 
+                premium designs.
+            </p>
+
+            <ul class="points">
+                <li><i class="fa-solid fa-circle-check"></i> Creative Web & App Solutions</li>
+                <li><i class="fa-solid fa-circle-check"></i> Experienced Professional Team</li>
+                <li><i class="fa-solid fa-circle-check"></i> 24/7 VIP Technical Support</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: false });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --grad: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; margin: 0; padding-bottom: 100px; }
+
+        .service-wrapper { max-width: 1200px; margin: 100px auto; padding: 0 20px; text-align: center; }
+
+        .sub-title { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; }
+        .main-title { font-size: 3rem; color: var(--dark); margin: 15px 0 60px; font-weight: 800; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- VIP Service Card --- */
+        .card {
+            background: #ffffff;
+            padding: 50px 35px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+            position: relative;
+            user-select: none;
+        }
+
+        /* --- Click Effect --- */
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.15);
+            border-color: var(--primary);
+        }
+
+        /* Floating Icon Animation */
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: 0.4s;
+        }
+
+        .card:hover .icon-box {
+            background: var(--grad);
+            transform: rotate(-10deg);
+        }
+
+        .icon-box i {
+            font-size: 1.8rem;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card:hover .icon-box i {
+            -webkit-text-fill-color: #fff;
+        }
+
+        .card h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: 15px; }
+        .card p { color: #64748b; font-size: 1rem; line-height: 1.7; margin-bottom: 20px; }
+
+        /* Learn More Link */
+        .learn-more {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: 0.3s;
+        }
+
+        .card:hover .learn-more {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="service-wrapper">
+    <span class="sub-title" data-aos="fade-down">Expertise</span>
+    <h2 class="main-title" data-aos="fade-up">Our Digital Solutions</h2>
+
+    <div class="services-grid">
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+            <h3>Web Development</h3>
+            <p>Custom-built, high-performance websites using the latest MERN stack technologies.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Mobile App Dev</h3>
+            <p>Native & Cross-platform apps (Android/iOS) designed for smooth user performance.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon-box"><i class="fa-solid fa-cart-shopping"></i></div>
+            <h3>E-Commerce</h3>
+            <p>Full-featured online stores with product management and Razorpay checkout.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>UI / UX Design</h3>
+            <p>Modern and aesthetic user interfaces that offer the best digital experience.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="500">
+            <div class="icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>Cloud Hosting</h3>
+            <p>Secure and lightning-fast cloud deployment on AWS, Google Cloud, or Azure.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="600">
+            <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>SEO & Marketing</h3>
+            <p>Grow your business visibility with our top-tier SEO and Google Ad campaigns.</p>
+            <div class="learn-more">Explore Solution <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f1f5f9; margin: 0; }
+
+        .portfolio-wrapper { max-width: 1200px; margin: 100px auto; padding: 0 20px; text-align: center; }
+        
+        .tag { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; }
+        .title { font-size: 3rem; color: var(--dark); margin: 10px 0 50px; font-weight: 800; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Project Card VIP --- */
+        .project-card {
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+        }
+
+        /* Image Container */
+        .img-box {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .project-card:hover .img-box img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(0.7);
+        }
+
+        /* Project Info */
+        .project-info {
+            padding: 30px;
+            text-align: left;
+        }
+
+        .project-info .category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .project-info p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* View Demo Button */
+        .demo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--dark);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .demo-btn:hover {
+            background: var(--primary);
+            gap: 15px;
+        }
+
+        /* Floating Badge */
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--dark);
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="portfolio-wrapper">
+    <span class="tag" data-aos="fade-down">Our Portfolio</span>
+    <h2 class="title" data-aos="fade-up">Recent Case Studies</h2>
+
+    <div class="portfolio-grid">
+        
+        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="badge">E-Commerce</div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800" alt="E-commerce Project">
+            </div>
+            <div class="project-info">
+                <span class="category">Full Stack Solution</span>
+                <h3>Godawari Shop Hub</h3>
+                <p>A premium multi-vendor store with Razorpay integration and advanced inventory management.</p>
+                <a href="#" class="demo-btn">View Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+
+        <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="badge">Real Estate</div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800" alt="Real Estate Project">
+            </div>
+            <div class="project-info">
+                <span class="category">Custom UI/UX</span>
+                <h3>Elite Living Portal</h3>
+                <p>High-end property listing website with map integration and 360° virtual house tours.</p>
+                <a href="#" class="demo-btn">View Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+
+        <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="badge">Business</div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800" alt="Corporate Project">
+            </div>
+            <div class="project-info">
+                <span class="category">SEO & Performance</span>
+                <h3>Corporate Analytics</h3>
+                <p>Modern SaaS dashboard for tracking business growth with real-time data visualization charts.</p>
+                <a href="#" class="demo-btn">View Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --premium: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; margin: 0; padding-bottom: 100px; }
+
+        .price-wrapper { max-width: 1200px; margin: 100px auto; padding: 0 20px; text-align: center; }
+        
+        .price-tag { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; }
+        .price-title { font-size: 3rem; color: var(--dark); margin: 10px 0 60px; font-weight: 800; }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        /* --- VIP Pricing Card --- */
+        .p-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .p-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+
+        /* Highlight Featured Plan */
+        .p-card.featured {
+            background: var(--dark);
+            color: #fff;
+            transform: scale(1.05);
+            border: none;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+        }
+        .p-card.featured:hover { transform: scale(1.08) translateY(-10px); }
+
+        /* Icons & Plan Name */
+        .plan-header i { font-size: 2.5rem; margin-bottom: 20px; display: block; background: var(--premium); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .p-card.featured .plan-header i { background: #fff; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .plan-name { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+        .plan-price { font-size: 2.5rem; font-weight: 800; margin-bottom: 30px; }
+        .plan-price span { font-size: 1rem; color: #64748b; font-weight: 400; }
+        .featured .plan-price span { color: #cbd5e1; }
+
+        /* Features List */
+        .p-features { list-style: none; padding: 0; margin-bottom: 40px; }
+        .p-features li { margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 1rem; }
+        .p-features li i { color: #22c55e; font-size: 1.1rem; }
+        .featured .p-features li i { color: #4ade80; }
+
+        /* VIP Buttons */
+        .p-btn {
+            display: block;
+            text-align: center;
+            padding: 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+
+        .featured .p-btn { background: var(--premium); color: #fff; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+        .p-btn:hover { background: var(--primary); color: #fff; transform: scale(1.02); }
+
+        /* Best Value Badge */
+        .v-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--premium);
+            color: #fff;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        @media (max-width: 768px) { .p-card.featured { transform: scale(1); } .price-title { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+<section class="price-wrapper">
+    <span class="price-tag" data-aos="fade-down">Flexible Pricing</span>
+    <h2 class="price-title" data-aos="fade-up">Choose Your Business Plan</h2>
+
+    <div class="pricing-grid">
+        
+        <div class="p-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="plan-header">
+                <i class="fa-solid fa-paper-plane"></i>
+                <div class="plan-name">Basic</div>
+            </div>
+            <div class="plan-price">₹4,999<span> / startup</span></div>
+            <ul class="p-features">
+                <li><i class="fa-solid fa-circle-check"></i> 1-3 Premium Pages</li>
+                <li><i class="fa-solid fa-circle-check"></i> Fully Responsive Design</li>
+                <li><i class="fa-solid fa-circle-check"></i> Free Domain & SSL (1yr)</li>
+                <li><i class="fa-solid fa-circle-check"></i> 24/7 Basic Support</li>
+            </ul>
+            <a href="#" class="p-btn">Get Started</a>
+        </div>
+
+        <div class="p-card featured" data-aos="fade-up" data-aos-delay="200">
+            <div class="v-badge">MOST POPULAR</div>
+            <div class="plan-header">
+                <i class="fa-solid fa-rocket"></i>
+                <div class="plan-name">Standard</div>
+            </div>
+            <div class="plan-price">₹12,999<span> / business</span></div>
+            <ul class="p-features">
+                <li><i class="fa-solid fa-circle-check"></i> Up to 10 Dynamic Pages</li>
+                <li><i class="fa-solid fa-circle-check"></i> E-commerce Ready</li>
+                <li><i class="fa-solid fa-circle-check"></i> SEO & Performance Optimized</li>
+                <li><i class="fa-solid fa-circle-check"></i> Razorpay Integration</li>
+                <li><i class="fa-solid fa-circle-check"></i> Dedicated Manager</li>
+            </ul>
+            <a href="#" class="p-btn">Choose Standard</a>
+        </div>
+
+        <div class="p-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="plan-header">
+                <i class="fa-solid fa-crown"></i>
+                <div class="plan-name">Premium</div>
+            </div>
+            <div class="plan-price">₹24,999<span> / custom</span></div>
+            <ul class="p-features">
+                <li><i class="fa-solid fa-circle-check"></i> Unlimited Custom Pages</li>
+                <li><i class="fa-solid fa-circle-check"></i> Advanced Admin Dashboard</li>
+                <li><i class="fa-solid fa-circle-check"></i> Custom Software & APIs</li>
+                <li><i class="fa-solid fa-circle-check"></i> VIP Priority Support</li>
+                <li><i class="fa-solid fa-circle-check"></i> Cloud Hosting Support</li>
+            </ul>
+            <a href="#" class="p-btn">Go Pro</a>
+        </div>
+
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --accent: #f43f5e;
+            --bg-light: #f8fafc;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-light); margin: 0; }
+
+        .choose-wrapper {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .choose-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .choose-title {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin: 20px 0 60px;
+            font-weight: 800;
+        }
+
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- VIP Feature Card --- */
+        .choose-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f1f5f9;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .choose-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: 0.4s;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        .choose-card:hover::before { height: 100%; }
+
+        .choose-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Icon Styling */
+        .c-icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: 0.4s;
+        }
+
+        .choose-card:hover .c-icon-box {
+            background: var(--primary);
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .c-icon-box i {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .choose-card:hover .c-icon-box i {
+            -webkit-text-fill-color: #fff;
+            background: none;
+        }
+
+        .choose-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .choose-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .choose-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="choose-wrapper">
+    <span class="choose-tag" data-aos="fade-down">Core Values</span>
+    <h2 class="choose-title" data-aos="fade-up">Why Businesses Trust Us</h2>
+
+    <div class="choose-grid">
+        
+        <div class="choose-card" data-aos="zoom-in-up" data-aos-delay="100">
+            <div class="c-icon-box"><i class="fa-solid fa-tags"></i></div>
+            <h3>Affordable Pricing</h3>
+            <p>Premium solutions tailored to fit your budget without compromising on quality.</p>
+        </div>
+
+        <div class="choose-card" data-aos="zoom-in-up" data-aos-delay="200">
+            <div class="c-icon-box"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>We respect your time. Our agile process ensures your project goes live on schedule.</p>
+        </div>
+
+        <div class="choose-card" data-aos="zoom-in-up" data-aos-delay="300">
+            <div class="c-icon-box"><i class="fa-solid fa-code-merge"></i></div>
+            <h3>Clean Code</h3>
+            <p>Bug-free, scalable, and well-documented code for smooth long-term performance.</p>
+        </div>
+
+        <div class="choose-card" data-aos="zoom-in-up" data-aos-delay="400">
+            <div class="c-icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Mobile Friendly</h3>
+            <p>Pixel-perfect designs that look stunning on every device and screen size.</p>
+        </div>
+
+        <div class="choose-card" data-aos="zoom-in-up" data-aos-delay="500">
+            <div class="c-icon-box"><i class="fa-solid fa-headset"></i></div>
+            <h3>24/7 Support</h3>
+            <p>Our expert team is always available to help you with any technical queries.</p>
+        </div>
+
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --dark: #0f172a;
+            --gold: #fbc02d;
+        }
+
+        /* Full Responsive Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #f8fafc; 
+            overflow-x: hidden; /* Side scroll rokne ke liye */
+        }
+
+        .review-wrapper { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 60px auto; 
+            padding: 0 15px; /* Mobile ke liye safe padding */
+            text-align: center; 
+        }
+        
+        .review-tag { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; display: block; margin-bottom: 10px; }
+        
+        .review-title { 
+            font-size: clamp(1.8rem, 5vw, 2.8rem); /* Screen ke hisab se text chota-bada hoga */
+            color: var(--dark); 
+            margin-bottom: 40px; 
+            font-weight: 800; 
+            line-height: 1.2;
+        }
+
+        /* --- Grid Fixed for Mobile --- */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); /* Mobile friendly width */
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* --- VIP Review Card --- */
+        .review-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+            position: relative;
+            transition: 0.4s;
+            text-align: left;
+            height: 100%; /* Sare card ek size ke rahenge */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2rem;
+            color: rgba(99, 102, 241, 0.1);
+        }
+
+        .stars { color: var(--gold); margin-bottom: 15px; font-size: 0.85rem; }
+
+        .review-text {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* Client Profile */
+        .client-info { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+        
+        .client-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f1f5f9;
+        }
+
+        .client-name h4 { color: var(--dark); margin: 0; font-size: 1rem; font-weight: 800; }
+        .client-name span { color: #94a3b8; font-size: 0.8rem; font-weight: 600; }
+
+        /* Tablet aur Mobile ke liye specific fixes */
+        @media (max-width: 480px) {
+            .review-wrapper { margin: 40px auto; }
+            .review-card { padding: 20px; }
+            .review-title { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="review-wrapper">
+    <span class="review-tag" data-aos="fade-down">Client Feedback</span>
+    <h2 class="review-title" data-aos="fade-up">What Our Partners Say</h2>
+
+    <div class="review-grid">
+        
+        <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">“GD team delivered my website on time. The design is modern and their support is truly world-class.”</p>
+            <div class="client-info">
+                <img src="https://i.pravatar.cc/150?u=1" class="client-img" alt="Client">
+                <div class="client-name">
+                    <h4>Rahul Sharma</h4>
+                    <span>CEO, TechVibe</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">“The E-commerce solution they built is amazing. Highly recommended for business growth!”</p>
+            <div class="client-info">
+                <img src="https://i.pravatar.cc/150?u=2" class="client-img" alt="Client">
+                <div class="client-name">
+                    <h4>Amit Verma</h4>
+                    <span>Owner, FashionMart</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fa-solid fa-quote-right quote-icon"></i>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">“Clean code and fast delivery. They understood our requirements perfectly. 5 stars!”</p>
+            <div class="client-info">
+                <img src="https://i.pravatar.cc/150?u=3" class="client-img" alt="Client">
+                <div class="client-name">
+                    <h4>Vikash Gupta</h4>
+                    <span>Founder, GrowMore</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Animation settings for mobile
+    AOS.init({ 
+        once: true,
+        duration: 800 
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --whatsapp: #25d366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; overflow-x: hidden; }
+
+        .cta-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 15px; /* Mobile safe padding */
+        }
+
+        /* --- VIP CTA CARD --- */
+        .cta-card {
+            background: var(--dark);
+            background-image: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
+            border-radius: 30px; /* Thoda kam kiya mobile ke liye */
+            padding: clamp(40px, 8vw, 80px) 20px; /* Dynamic padding */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cta-card h2 {
+            font-size: clamp(1.8rem, 6vw, 3.5rem); /* Auto text resizing */
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-card p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* --- Buttons Container --- */
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap; /* Yeh buttons ko line me rakhega ya niche bhej dega */
+        }
+
+        .btn-main {
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s all ease;
+            min-width: 220px; /* Mobile par buttons barabar dikhe */
+        }
+
+        .contact-btn { background: #fff; color: var(--dark); }
+        .contact-btn:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+
+        .whatsapp-btn { background: var(--whatsapp); color: #fff; }
+        .whatsapp-btn:hover { filter: brightness(1.1); transform: translateY(-3px); }
+
+        /* Tablet aur Mobile Adjustment */
+        @media (max-width: 600px) {
+            .cta-btns { flex-direction: column; align-items: center; }
+            .btn-main { width: 100%; max-width: 300px; }
+            .cta-section { margin: 50px auto; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="cta-section">
+    <div class="cta-card" data-aos="zoom-in" data-aos-duration="800">
+        
+        <h2 data-aos="fade-up" data-aos-delay="200">Have a Project in Mind?</h2>
+        <p data-aos="fade-up" data-aos-delay="300">Let’s build something amazing together. Our team is ready to turn your ideas into digital reality! 🚀</p>
+
+        <div class="cta-btns" data-aos="fade-up" data-aos-delay="400">
+            <a href="mailto:contact@godawaritech.com" class="btn-main contact-btn">
+                <i class="fa-solid fa-envelope"></i> Contact Now
+            </a>
+
+            <a href="https://wa.me/917987025943" target="_blank" class="btn-main whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. Global Reset (Code bigadne se rokne ke liye) --- */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #f8fafc; 
+            overflow-x: hidden; /* Sabse important: side scroll block */
+            width: 100%;
+        }
+
+        /* --- 2. Main Container --- */
+        .contact-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap; /* Mobile par automatic niche bhej dega */
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* --- 3. Left Side (Info) --- */
+        .contact-info {
+            flex: 1;
+            min-width: 300px; /* Mobile par width manage karega */
+        }
+
+        .contact-info h2 { 
+            font-size: clamp(2rem, 5vw, 3rem); 
+            color: #0f172a; 
+            font-weight: 800; 
+            margin-bottom: 20px; 
+        }
+
+        .info-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .info-card:hover { transform: translateX(10px); }
+
+        .info-card i {
+            width: 50px;
+            height: 50px;
+            background: #6366f1;
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* --- 4. Right Side (Form) --- */
+        .contact-form {
+            flex: 1.2;
+            min-width: 300px;
+            background: #fff;
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f1f5f9;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #0f172a;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #6366f1; }
+
+        /* --- 5. Mobile Adjustments --- */
+        @media (max-width: 768px) {
+            .contact-section { margin: 40px auto; }
+            .contact-info { text-align: center; }
+            .info-card { text-align: left; }
+            .contact-grid { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="contact-section">
+    <div class="contact-grid">
+        
+        <div class="contact-info" data-aos="fade-up">
+            <h2>Contact Us</h2>
+            
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <p style="color:#64748b; font-size: 0.8rem;">Call Us</p>
+                    <strong style="color:#0f172a;">+91 9876543210</strong>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <p style="color:#64748b; font-size: 0.8rem;">Email Us</p>
+                    <strong style="color:#0f172a;">hello@godawari.com</strong>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <p style="color:#64748b; font-size: 0.8rem;">Location</p>
+                    <strong style="color:#0f172a;">Vijay Nagar, Indore</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form" data-aos="fade-up" data-aos-delay="200">
+            <form>
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" placeholder="Your Message..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    AOS.init({ once: true });
+</script>
+
+</body>
+</html>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Mobile friendly init
+    AOS.init({ 
+        once: true,
+        duration: 1000
+    });
+</script>
+
+</body>
+</html>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: false });
+</script>
+
+</body>
+</html> 
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: false });
+</script>
+
+</body>
+</html>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: false });
+</script>
+
+</body>
+</html>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ once: false });
+</script>
+
+</body>
+</html>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("closeBtn");
+const sidebar = document.getElementById("sidebar");
+
+// Open Sidebar
+menuBtn.onclick = () => {
+  sidebar.classList.add("active");
+};
+
+// Close Sidebar
+closeBtn.onclick = () => {
+  sidebar.classList.remove("active");
+};
+
+// Close on clicking outside
+document.addEventListener("click", e => {
+  if(!sidebar.contains(e.target) && !menuBtn.contains(e.target)){
+    sidebar.classList.remove("active");
+  }
+});
+
+// Navbar Scroll Effect
+window.onscroll = () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 40) {
+    nav.style.padding = "10px 7%";
+    nav.style.background = "#ffffff";
+  } else {
+    nav.style.padding = "15px 7%";
+    nav.style.background = "rgba(255, 255, 255, 0.95)";
+  }
+}
+</script>
+
+</body>
+</html>
